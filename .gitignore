@@ -1,0 +1,70 @@
+# ======================
+# Node / Angular / Vite
+# ======================
+node_modules/
+dist/
+build/
+.angular/
+.vite/
+*.tsbuildinfo
+
+# ======================
+# PHP / Composer
+# ======================
+vendor/
+
+# ======================
+# Mobile / Capacitor / Android / iOS
+# ======================
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+ios/
+www/
+*.apk
+*.aab
+*.ipa
+
+# ======================
+# IDE / Editeurs
+# ======================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ======================
+# OS
+# ======================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ======================
+# Logs / Cache
+# ======================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cache/
+
+# ======================
+# Environnement / Secrets
+# ======================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ======================
+# Divers
+# ======================
+*.tmp
+*.temp
+coverage/
+.nyc_output/

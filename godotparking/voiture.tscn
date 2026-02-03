@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://swjt2lnloyfb"]
+
+[ext_resource type="Texture2D" uid="uid://dbkdkj0pcby00" path="res://IMAGE/voiture/voitureDetruit.png" id="1_detruit"]
+[ext_resource type="Script" uid="uid://clpy7irs6nfnr" path="res://script/voiture.gd" id="2_voiture_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qv08e"]
+size = Vector2(185, 94)
+
+[node name="voiture" type="Area2D"]
+script = ExtResource("2_voiture_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.0428467, 3.19604)
+scale = Vector2(0.275922, 0.275922)
+texture = ExtResource("1_detruit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qv08e")

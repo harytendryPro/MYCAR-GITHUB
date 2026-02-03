@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "545577129159",
+    "project_id": "applimobile-mycar",
+    "storage_bucket": "applimobile-mycar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:545577129159:android:90bd887b38e06030181ae2",
+        "android_client_info": {
+          "package_name": "com.mycar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrCSZYDrjDtJQi3ONeuLnnDiJoq8cVrLo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

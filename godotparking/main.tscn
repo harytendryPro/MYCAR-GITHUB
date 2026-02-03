@@ -1,0 +1,102 @@
+[gd_scene load_steps=7 format=3 uid="uid://prd1pctnbcfs"]
+
+[ext_resource type="PackedScene" uid="uid://bhfycq2017sd2" path="res://Slot.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://swjt2lnloyfb" path="res://voiture.tscn" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cdsunmb3kcucn" path="res://IMAGE/fondFinal.jpg" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://8qn6pndpwfmq" path="res://GARAGISTE.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cofrg1x5bwrus" path="res://script/GameManager.gd" id="5_game"]
+[ext_resource type="Script" uid="uid://jm4q5ymtyrxn" path="res://script/Main.gd" id="6_main"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_main")
+
+[node name="CanvasLayerUI" type="CanvasLayer" parent="."]
+
+[node name="BtnQuitter" type="Button" parent="CanvasLayerUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 6.0
+offset_right = -9.0
+offset_bottom = 48.0
+grow_horizontal = 0
+text = "X"
+
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("slot_attente", "file_voitures")]
+script = ExtResource("5_game")
+slot_attente = NodePath("../SlotAttente")
+file_voitures = [NodePath("../voiture"), NodePath("../voiture2"), NodePath("../voiture3"), NodePath("../voiture4")]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1435.0
+offset_bottom = 1080.0
+texture = ExtResource("3_7mycd")
+expand_mode = 1
+
+[node name="SlotAttente" parent="." node_paths=PackedStringArray("suivant", "reparation1", "reparation2") instance=ExtResource("2_0xm2m")]
+visible = false
+layout_mode = 0
+offset_left = 189.0
+offset_top = 370.0
+offset_right = 417.0
+offset_bottom = 520.0
+suivant = NodePath("../SlotReparration1")
+reparation1 = NodePath("../SlotReparration1")
+reparation2 = NodePath("../SlotReparration2")
+
+[node name="SlotReparration1" parent="." node_paths=PackedStringArray("suivant") instance=ExtResource("2_0xm2m")]
+visible = false
+layout_mode = 0
+offset_left = 617.0
+offset_top = 287.0
+offset_right = 845.0
+offset_bottom = 437.0
+type_slot = "Reparation"
+suivant = NodePath("../SlotSortie")
+
+[node name="SlotReparration2" parent="." node_paths=PackedStringArray("suivant") instance=ExtResource("2_0xm2m")]
+visible = false
+layout_mode = 0
+offset_left = 617.0
+offset_top = 453.0
+offset_right = 845.0
+offset_bottom = 603.0
+type_slot = "Reparation"
+suivant = NodePath("../SlotSortie")
+
+[node name="SlotSortie" parent="." instance=ExtResource("2_0xm2m")]
+visible = false
+layout_mode = 0
+offset_left = 1054.0
+offset_top = 368.0
+offset_right = 1282.0
+offset_bottom = 518.0
+type_slot = "Sortie"
+
+[node name="voiture" parent="." instance=ExtResource("3_1bvp3")]
+position = Vector2(302, 449)
+rotation = -0.00133694
+script = null
+
+[node name="voiture2" parent="." instance=ExtResource("3_1bvp3")]
+position = Vector2(-200, 449)
+script = null
+
+[node name="voiture3" parent="." instance=ExtResource("3_1bvp3")]
+position = Vector2(-450, 449)
+script = null
+
+[node name="voiture4" parent="." instance=ExtResource("3_1bvp3")]
+position = Vector2(-700, 449)
+script = null
+
+[node name="Node2D" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(275, 282)
