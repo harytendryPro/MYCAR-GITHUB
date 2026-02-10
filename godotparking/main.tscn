@@ -1,11 +1,53 @@
-[gd_scene load_steps=7 format=3 uid="uid://prd1pctnbcfs"]
+[gd_scene load_steps=23 format=3 uid="uid://prd1pctnbcfs"]
 
 [ext_resource type="PackedScene" uid="uid://bhfycq2017sd2" path="res://Slot.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://swjt2lnloyfb" path="res://voiture.tscn" id="3_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://cdsunmb3kcucn" path="res://IMAGE/fondFinal.jpg" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b3did7wf8xlkp" path="res://IMAGE/marchergauche/fondmety.png" id="3_272bh"]
 [ext_resource type="PackedScene" uid="uid://8qn6pndpwfmq" path="res://GARAGISTE.tscn" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://cofrg1x5bwrus" path="res://script/GameManager.gd" id="5_game"]
 [ext_resource type="Script" uid="uid://jm4q5ymtyrxn" path="res://script/Main.gd" id="6_main"]
+[ext_resource type="PackedScene" uid="uid://d4bc84lg4ej4y" path="res://guichet.tscn" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://dt7wf10gqbnko" path="res://hira/xtremefreddy-game-music-loop-6-144641.mp3" id="8_kek77"]
+[ext_resource type="Script" uid="uid://c4pavnao0lfbf" path="res://audio_stream_player.gd" id="9_4c57u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(1447, 315)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(165, 761)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
+size = Vector2(132, 759)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kek77"]
+size = Vector2(1137, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
+size = Vector2(67.25, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(74.75, 172)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
+size = Vector2(76, 174)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7mycd"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_272bh"]
+radius = 12.0416
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5vw27"]
+radius = 11.7047
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kek77"]
+radius = 32.0624
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycdy4"]
+size = Vector2(140, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w48qg"]
+size = Vector2(20, 21)
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -22,26 +64,30 @@ script = ExtResource("6_main")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -58.0
-offset_top = 6.0
-offset_right = -9.0
-offset_bottom = 48.0
+offset_left = -769.0
+offset_top = 860.0
+offset_right = -659.0
+offset_bottom = 891.0
 grow_horizontal = 0
-text = "X"
+text = "Quitter le jeu"
 
-[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("slot_attente", "file_voitures")]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("slot_attente", "slot_reparation1", "slot_reparation2", "slot_reparation3", "slot_sortie", "file_voitures")]
 script = ExtResource("5_game")
 slot_attente = NodePath("../SlotAttente")
+slot_reparation1 = NodePath("../SlotReparration1")
+slot_reparation2 = NodePath("../SlotReparration2")
+slot_reparation3 = NodePath("../SlotReparration3")
+slot_sortie = NodePath("../SlotSortie")
 file_voitures = [NodePath("../voiture"), NodePath("../voiture2"), NodePath("../voiture3"), NodePath("../voiture4")]
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_right = 1435.0
 offset_bottom = 1080.0
-texture = ExtResource("3_7mycd")
+texture = ExtResource("3_272bh")
 expand_mode = 1
 
-[node name="SlotAttente" parent="." node_paths=PackedStringArray("suivant", "reparation1", "reparation2") instance=ExtResource("2_0xm2m")]
+[node name="SlotAttente" parent="." node_paths=PackedStringArray("suivant", "reparation1", "reparation2", "reparation3") instance=ExtResource("2_0xm2m")]
 visible = false
 layout_mode = 0
 offset_left = 189.0
@@ -51,24 +97,35 @@ offset_bottom = 520.0
 suivant = NodePath("../SlotReparration1")
 reparation1 = NodePath("../SlotReparration1")
 reparation2 = NodePath("../SlotReparration2")
+reparation3 = NodePath("../SlotReparration3")
 
 [node name="SlotReparration1" parent="." node_paths=PackedStringArray("suivant") instance=ExtResource("2_0xm2m")]
 visible = false
 layout_mode = 0
-offset_left = 617.0
-offset_top = 287.0
-offset_right = 845.0
-offset_bottom = 437.0
+offset_left = 612.0
+offset_top = 132.0
+offset_right = 840.0
+offset_bottom = 282.0
 type_slot = "Reparation"
 suivant = NodePath("../SlotSortie")
 
 [node name="SlotReparration2" parent="." node_paths=PackedStringArray("suivant") instance=ExtResource("2_0xm2m")]
 visible = false
 layout_mode = 0
-offset_left = 617.0
-offset_top = 453.0
-offset_right = 845.0
-offset_bottom = 603.0
+offset_left = 606.0
+offset_top = 345.0
+offset_right = 834.0
+offset_bottom = 495.0
+type_slot = "Reparation"
+suivant = NodePath("../SlotSortie")
+
+[node name="SlotReparration3" parent="." node_paths=PackedStringArray("suivant") instance=ExtResource("2_0xm2m")]
+visible = false
+layout_mode = 0
+offset_left = 608.0
+offset_top = 555.0
+offset_right = 836.0
+offset_bottom = 705.0
 type_slot = "Reparation"
 suivant = NodePath("../SlotSortie")
 
@@ -100,3 +157,66 @@ script = null
 
 [node name="Node2D" parent="." instance=ExtResource("4_1bvp3")]
 position = Vector2(275, 282)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(713.5, 904)
+
+[node name="bas" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 14.5)
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="gauche" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-633, -522.5)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="droite" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(659.5, -523.5)
+shape = SubResource("RectangleShape2D_5vw27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(18, -857.5)
+shape = SubResource("RectangleShape2D_kek77")
+
+[node name="obs1" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-259.125, -756.5)
+shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="obs2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-510.875, -230)
+shape = SubResource("RectangleShape2D_efxa6")
+
+[node name="obs3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-437.5, -230)
+shape = SubResource("RectangleShape2D_dg77c")
+
+[node name="obs4" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(298.5, -251)
+shape = SubResource("CircleShape2D_7mycd")
+
+[node name="obs5" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(424.5, -762)
+shape = SubResource("CircleShape2D_272bh")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(506.5, -759)
+shape = SubResource("CircleShape2D_5vw27")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-452.5, -741)
+shape = SubResource("CircleShape2D_kek77")
+
+[node name="plaacard" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(484.5, -205)
+shape = SubResource("RectangleShape2D_ycdy4")
+
+[node name="collisionFinoana" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(337.5, -760.5)
+shape = SubResource("RectangleShape2D_w48qg")
+
+[node name="Guichet1" parent="." instance=ExtResource("7_272bh")]
+position = Vector2(-447, -254)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_kek77")
+autoplay = true
+script = ExtResource("9_4c57u")

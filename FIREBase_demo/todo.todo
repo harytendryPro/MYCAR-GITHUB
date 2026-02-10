@@ -1,0 +1,96 @@
+╔══════════════════════════════════════════════════════════════════╗
+║     APPLICATION MOBILE IONIC + VUE.JS + FIREBASE               ║
+╚══════════════════════════════════════════════════════════════════╝
+
+✅ ÉTAPE 1 : S'INSCRIRE ET SE CONNECTER (TERMINÉ)
+   
+📦 INSTALLATIONS FAITES :
+   - Ionic CLI installé
+   - Vue.js 3 + Ionic Vue
+   - Firebase SDK
+   - Vue Router
+   
+🏗️ FICHIERS CRÉÉS :
+   - src/firebase.js → Configuration Firebase
+   - src/composables/useAuth.js → Logique authentification
+   - src/router/index.js → Routes + protection
+   - src/views/SignupPage.vue → Page inscription
+   - src/views/LoginPage.vue → Page connexion
+   - src/views/HomePage.vue → "Bienvenue [nom]"
+   
+⚠️ À FAIRE MAINTENANT :
+   1. Aller sur https://console.firebase.google.com/
+   2. Créer un projet Firebase
+   3. Activer Authentication > Email/Password
+   4. Créer une app Web
+   5. Copier la config dans src/firebase.js
+   
+🚀 LANCER : npm run dev (déjà lancé)
+📱 OUVRIR : http://localhost:8100
+   
+📖 DOCUMENTATION COMPLÈTE : Voir README.mdbuter dans la creeation d'une appli Mobile avec Firebase
+
+Ionic frame work Vue Js
+
+BUT 1 : 
+S’inscrire et se connecter ( email / mot de passe )
+
+Tu ne me serviras de guide sur comment faire une application mobile avec firebase et ionic framework Vue Js
+j'aimerais que tu sois precis et detaillé dans tes reponses
+c'est que je dois faire / installer / creer / configurer pour faire cette authentification et ainsi afficher apres le login / inscription une page d'accueil avec contenu " Bienvenue [nom d'utilisateur]"
+
+
+
+ETAPE 2 : 
+Liste des voitures de l'user ( CRUD lister create )
+
+scrip sql de refference
+    CREATE TABLE USER (
+        id INT PRIMARY KEY,
+        username VARCHAR(50) NOT NULL,
+        email VARCHAR(100) NOT NULL UNIQUE,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE VOITURE (
+        id INT PRIMARY KEY,
+        marque VARCHAR(50) NOT NULL,
+        modele VARCHAR(50) NOT NULL,
+        annee INT NOT NULL
+    );
+
+    CREATE TABLE VOITURE_USER (
+        user_id INT,
+        voiture_id INT,
+        PRIMARY KEY (user_id, voiture_id),
+        FOREIGN KEY (user_id) REFERENCES USER(id),
+        FOREIGN KEY (voiture_id) REFERENCES VOITURE(id)
+    );
+
+
+
+
+ETAPE 3 : 
+Décrire une panne  CRUD sur une voiture
+
+ETAPE 4 :
+Avoir une notification quand les réparations sont prêtes
+
+ETAPE 5 :
+Payer
+
+
+
+on a ajoute un bouton dans liste mes voitures :
+    pour chaque voiture where statusPanneId = ? (where nom un bouton Mettre en Garage 
+    
+
+
+DANS LA PAGE HOME , on va faire un bouton "Mes Voitures Réparées" 
+    qui va afficher la liste des voitures avec statusPanneId = 4 (Résolu / Réparé)
+    et un bouton "Payer" pour chaque voiture
+    confirmer paiement 
+    qui va rediriger vers une page de paiement (ETAPE 5)
+
+    
+

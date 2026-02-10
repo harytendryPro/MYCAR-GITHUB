@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.angular
+.DS_Store
+.vscode
+dist
+*.swp
+*.swo
+*~
+.env.local
+.env.*.local
+karma.conf.js

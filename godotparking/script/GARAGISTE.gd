@@ -10,16 +10,6 @@ func _physics_process(_delta):
 	velocity = direction * vitesse
 	move_and_slide()
 	
-	# --- AJOUT: Limitation du déplacement ---
-	if has_node("ZoneDeplacement"):
-		var z = $ZoneDeplacement
-		var r = z.get_global_rect()
-		# On compense le décalage (offset) visuel du personnage
-		var offset = anim.position
-		global_position.x = clamp(global_position.x, r.position.x - offset.x, r.end.x - offset.x)
-		global_position.y = clamp(global_position.y, r.position.y - offset.y, r.end.y - offset.y)
-	# ----------------------------------------
-
 	# 2. Gestion des animations (on ne touche plus à la rotation)
 	update_animation(direction)
 

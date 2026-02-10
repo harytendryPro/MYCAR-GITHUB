@@ -1,0 +1,11 @@
+php artisan make:model nom-choix
+creation de la migration
+c pour acreer le controller et R pour creer les fonction
+f pour creer les factorys et s pour creer les seeder
+
+php artisan make:model NomChoix -mcrfs
+php artisan vendor:publish (pour l'authentifiction)
+php artisan migrate:fresh (rafraichir la base)
+php artisan db:seed (envoyer les donnees)
+
+php artisan serve 

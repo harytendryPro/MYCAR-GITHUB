@@ -1,7 +1,0 @@
-{
-  "name": "firebase-auth-app",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "vue-vite"
-}

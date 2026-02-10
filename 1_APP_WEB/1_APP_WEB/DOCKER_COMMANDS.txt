@@ -1,0 +1,191 @@
+# =============================================
+# Commandes Docker - Projet Garage
+# =============================================
+# Coplez et collez les commandes directement dans PowerShell
+
+# ========== DÉMARRAGE ==========
+
+# 1. Démarrer le projet (première fois)
+docker-compose build
+docker-compose up -d
+docker-compose exec laravel php artisan migrate --force
+docker-compose exec laravel php artisan db:seed
+
+# 2. Démarrer le projet (fois suivantes)
+docker-compose up -d
+
+# ========== ARRÊT ==========
+
+# Arrêter les services
+docker-compose stop
+
+# Arrêter et supprimer les conteneurs (les données persistent)
+docker-compose down
+
+# Tout supprimer (y compris les données!)
+docker-compose down -v
+
+# ========== LOGS ==========
+
+# Voir tous les logs
+docker-compose logs -f
+
+# Logs d'un service spécifique
+docker-compose logs -f laravel
+docker-compose logs -f angular
+docker-compose logs -f nginx
+docker-compose logs -f mysql
+
+# ========== CONTENEURS ==========
+
+# Redémarrer tous les services
+docker-compose restart
+
+# Redémarrer un service
+docker-compose restart laravel
+docker-compose restart angular
+
+# Voir l'état des conteneurs
+docker-compose ps
+
+# ========== SHELL/TERMINAL ==========
+
+# Accéder au shell Laravel (PHP/Bash)
+docker-compose exec laravel bash
+
+# Accéder au shell Angular (Node/Shell)
+docker-compose exec angular sh
+
+# Accéder à MySQL
+docker-compose exec mysql mysql -u garage_user -p garage
+
+# Accéder à Redis
+docker-compose exec redis redis-cli
+
+# ========== ARTISAN COMMANDS ==========
+
+# Migrations
+docker-compose exec laravel php artisan migrate
+docker-compose exec laravel php artisan migrate:rollback
+docker-compose exec laravel php artisan migrate:refresh
+
+# Database seeders
+docker-compose exec laravel php artisan db:seed
+
+# Cache
+docker-compose exec laravel php artisan cache:clear
+docker-compose exec laravel php artisan config:cache
+
+# Routes
+docker-compose exec laravel php artisan route:list
+
+# Tinker (REPL PHP)
+docker-compose exec laravel php artisan tinker
+
+# Créer une migration
+docker-compose exec laravel php artisan make:migration <nom_migration>
+
+# Créer un modèle
+docker-compose exec laravel php artisan make:model <NomModele>
+
+# Créer un contrôleur
+docker-compose exec laravel php artisan make:controller <NomController>
+
+# ========== NPM/NODE ==========
+
+# Installer les dépendances Angular
+docker-compose exec angular npm install
+
+# Build Angular
+docker-compose exec angular npm run build
+
+# Tests Angular
+docker-compose exec angular npm test
+
+# ========== COMPOSER ==========
+
+# Installer les dépendances PHP
+docker-compose exec laravel composer install
+
+# Ajouter un package PHP
+docker-compose exec laravel composer require <package>
+
+# Mettre à jour les packages
+docker-compose exec laravel composer update
+
+# ========== DONNÉES ==========
+
+# Sauvegarder la base de données
+docker-compose exec mysql mysqldump -u garage_user -pgarage_password garage > backup.sql
+
+# Restaurer la base de données
+docker-compose exec -T mysql mysql -u garage_user -pgarage_password garage < backup.sql
+
+# ========== BUILD & REBUILD ==========
+
+# Rebuilder une image spécifique
+docker-compose build laravel
+docker-compose build angular
+docker-compose build --no-cache laravel
+
+# Rebuilder tout sans cache
+docker-compose build --no-cache
+
+# ========== ACCÈS AUX SERVICES ==========
+
+# Frontend Angular:      http://localhost:4200
+# API Laravel:           http://localhost:8000
+# Mailpit (emails test): http://localhost:8025
+# MySQL:                 localhost:3306
+
+# ========== NETTOYAGE ==========
+
+# Supprimer les images inutilisées
+docker image prune
+
+# Supprimer les conteneurs arrêtés
+docker container prune
+
+# Supprimer les volumes inutilisés
+docker volume prune
+
+# Supprimer TOUT (attention!)
+docker system prune -a
+
+# ========== DEBUGGING ==========
+
+# Inspecter un conteneur
+docker inspect garage_laravel
+
+# Voir les ressources utilisées
+docker stats
+
+# Afficher les processus d'un conteneur
+docker top garage_laravel
+
+# ========== RÉSEAU ==========
+
+# Voir les réseaux
+docker network ls
+
+# Inspecter le réseau garage
+docker network inspect garage_garage_network
+
+# ========== FICHIERS ==========
+
+# Copier un fichier du conteneur vers l'hôte
+docker cp garage_laravel:/app/storage/logs/laravel.log ./laravel.log
+
+# Copier un fichier de l'hôte vers le conteneur
+docker cp ./mon_fichier.php garage_laravel:/app/app/
+
+# ========== QA/TESTS ==========
+
+# Exécuter les tests unitaires Laravel
+docker-compose exec laravel php artisan test
+
+# Exécuter un test spécifique
+docker-compose exec laravel php artisan test tests/Unit/ExampleTest.php
+
+# Avec PHPUnit
+docker-compose exec laravel ./vendor/bin/phpunit

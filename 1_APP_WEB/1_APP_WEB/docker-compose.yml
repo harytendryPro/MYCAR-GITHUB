@@ -1,0 +1,112 @@
+version: '3.8'
+
+services:
+  # Base de données MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: garage_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: garage
+      MYSQL_USER: garage_user
+      MYSQL_PASSWORD: garage_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./1_GARAGE/base.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - garage_network
+
+  # Cache Redis (optionnel)
+  redis:
+    image: redis:7-alpine
+    container_name: garage_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      timeout: 3s
+      retries: 5
+    networks:
+      - garage_network
+
+  # Memcached (optionnel)
+  memcached:
+    image: memcached:1.6-alpine
+    container_name: garage_memcached
+    ports:
+      - "11211:11211"
+    networks:
+      - garage_network
+
+  # Mailpit - Serveur mail local pour les tests
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: garage_mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - garage_network
+
+  # Backend Laravel
+  laravel:
+    build:
+      context: ./1_GARAGE
+      dockerfile: Dockerfile
+    container_name: garage_laravel
+    working_dir: /app
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=garage
+      - DB_USERNAME=garage_user
+      - DB_PASSWORD=garage_password
+    ports:
+      - "8001:80"
+    volumes:
+      - ./1_GARAGE:/app
+      - ./1_GARAGE/storage:/app/storage
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      memcached:
+        condition: service_started
+    networks:
+      - garage_network
+
+
+  # Frontend Angular
+  angular:
+    build:
+      context: ./frontend_garage
+      dockerfile: Dockerfile
+    container_name: garage_angular
+    ports:
+      - "4200:4200"
+    environment:
+      - API_URL=http://localhost:8001
+    # volumes:
+    #   - ./frontend_garage:/app
+    #   - /app/node_modules
+    depends_on:
+      - laravel
+    networks:
+      - garage_network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  garage_network:
+    driver: bridge

@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://dqd2osbje5xl0" path="res://IMAGE/marchergauche/6666.png" id="25_e3pd1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uppqc"]
-size = Vector2(82, 105.5)
+size = Vector2(82, 90)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fkptl"]
 animations = [{
@@ -146,7 +146,7 @@ animations = [{
 script = ExtResource("1_8vvi6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(684, 291)
+position = Vector2(684, 290)
 shape = SubResource("RectangleShape2D_uppqc")
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -165,10 +165,3 @@ sprite_frames = SubResource("SpriteFrames_fkptl")
 animation = &"walkleft"
 frame = 1
 frame_progress = 0.925277
-
-[node name="ZoneDeplacement" type="ReferenceRect" parent="."]
-top_level = true
-offset_left = 200.0
-offset_top = 145.0
-offset_right = 1229.0
-offset_bottom = 708.0
